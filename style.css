@@ -1,0 +1,199 @@
+:root {
+  --primary-gradient-clr: linear-gradient(
+    to right,
+    hsl(6, 100%, 80%),
+    hsl(335, 100%, 65%)
+  );
+
+  --neutral-blue-200: hsl(243, 100%, 93%);
+  --neutral-blue-850: hsl(228, 56%, 26%);
+  --neutral-blue-950: hsl(229, 57%, 11%);
+  --neutral-grayish-blue: hsl(229, 7%, 55%);
+
+  /* font */
+  --body-font-size: 14px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  width: 100%;
+  font-family: "Raleway", sans-serif;
+  background-image: url("images/bg-mobile.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 1rem;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 375px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+.top-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  height: 200px;
+  background-color: var(--neutral-blue-850);
+  border-radius: 10px;
+  border-top-right-radius: 100px;
+}
+.top-card .logo,
+.top-card .icons {
+  margin-left: 50px;
+}
+.icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.img-icons {
+  background-color: var(--neutral-blue-950);
+  padding: 0.6rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease-out;
+}
+.img-icons:hover {
+  transform: translateY(-5px);
+}
+
+.bottom-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  height: 200px;
+  background-color: var(--neutral-blue-850);
+  border-radius: 10px;
+  color: var(--neutral-blue-200);
+}
+.bottom-card .tooltip {
+  width: max-content;
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--neutral-blue-200);
+  color: var(--neutral-blue-950);
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  bottom: 0;
+  transform: translateY(50%);
+}
+.bottom-card .tooltip:before {
+  display: none;
+}
+.bottom-card .tooltip h2 {
+  font-size: 34px;
+  font-weight: 700;
+}
+.bottom-card .text {
+  margin-top: 40px;
+  font-size: var(--body-font-size);
+}
+.progress-bar {
+  width: 90%;
+  background-color: var(--neutral-blue-950);
+  height: 20px;
+  border-radius: 20px;
+}
+.progress-bar .loader {
+  background: var(--primary-gradient-clr);
+  height: 100%;
+  width: 75%;
+  border-radius: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+.progress-bar .loader .loader-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--neutral-blue-200);
+}
+.bottom-card .details {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  width: 90%;
+}
+
+/* Media Query*/
+@media (min-width: 750px) {
+  body {
+    min-height: 100vh;
+    background-image: url("images/bg-desktop.png");
+    background-size: cover;
+    background-position: bottom;
+  }
+  .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 900px;
+  }
+  .top-card {
+    width: 40%;
+  }
+  .bottom-card {
+    width: 60%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bottom-card .tooltip {
+    position: absolute;
+    align-items: center;
+    padding: 10px;
+    width: 150px;
+    height: 80px;
+    border-radius: 10px;
+    top: -0.5rem;
+    right: 1rem;
+    transform: translateY(-50%);
+  }
+  .bottom-card .tooltip:before {
+    content: "";
+    position: absolute;
+    display: block;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid var(--neutral-blue-200);
+    left: 8.2rem;
+    bottom: -7px;
+    transform: translate(50%, 50%);
+    transform: rotate(90deg);
+  }
+  .bottom-card .text {
+    width: 100%;
+    text-align: left;
+    margin-left: 55px;
+  }
+  .bottom-card .details {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+}
