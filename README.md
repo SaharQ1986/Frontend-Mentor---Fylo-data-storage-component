@@ -31,8 +31,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [URL solution ](https://github.com/SaharQ1986/Frontend-Mentor---Fylo-data-storage-component.git)
+- Live Site URL: [live site URL](https://jolly-centaur-386e19.netlify.app/)
 
 ## My process
 
